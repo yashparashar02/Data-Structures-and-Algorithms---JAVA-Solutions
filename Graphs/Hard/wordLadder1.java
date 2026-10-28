@@ -20,12 +20,11 @@ class Pair1 {
 
 public class wordLadder1 {
   static int wordLadder(String beginWord, String endWord, List<String> wordList) {
-    Queue<Pair1> q=new LinkedList<Pair1>();
+    Queue<Pair1> q=new LinkedList<>();
     q.add(new Pair1(beginWord, 1));
 
-    Set<String> st=new HashSet<String>();
-    int len=wordList.size(), i;
-    for(i=0; i<len; i++)
+    Set<String> st=new HashSet<>();
+    for(int i=0; i<wordList.size(); i++)
       st.add(wordList.get(i));
 
     st.remove(beginWord);
@@ -37,7 +36,7 @@ public class wordLadder1 {
       if(word.equals(endWord) == true)
         return steps;
 
-      for(i=0; i<word.length(); i++) {
+      for(int i=0; i<word.length(); i++) {
         for(char ch='a'; ch<='z'; ch++) {
           char replacedCharArray[]=word.toCharArray();
           replacedCharArray[i]=ch;
