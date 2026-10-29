@@ -60,11 +60,11 @@ public class wordLadder1 {
     String eW=s.nextLine();
 
     System.out.println("Enter the number of Words");
-    int n=s.nextInt(), i;
+    int n=Integer.parseInt(s.nextLine()), i;
 
     List<String> wL=new ArrayList<>();
     System.out.println("Enter "+n+" words");
-    for(i=0; i<=n; i++)
+    for(i=0; i<n; i++)
       wL.add(s.nextLine());
 
     System.out.println("Word Ladder Length is: "+wordLadder(bW, eW, wL));
