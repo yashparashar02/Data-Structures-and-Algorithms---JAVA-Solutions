@@ -65,7 +65,7 @@ public class dijkstrasShortestPath {
     int e=s.nextInt();
 
     int edges[][]=new int[e][3], i;
-    System.out.println("Enter each undirected edge as: from to weight");
+    System.out.println("Enter each undirected edge as: from to with weight");
     for(i=0; i<e; i++) {
       edges[i][0]=s.nextInt();
       edges[i][1]=s.nextInt();
