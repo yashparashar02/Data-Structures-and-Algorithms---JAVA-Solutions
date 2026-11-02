@@ -20,7 +20,7 @@ public class shortestPath {
       adj.add(new ArrayList<>());
 
     for(int i=0;i<m;i++) {
-      adj.get(edges[i][0]).add(new Pair1(edges[i][1],edges[i][2]));
+      adj.get(edges[i][0]).add(new Pair1(edges[i][1], edges[i][2]));
       adj.get(edges[i][1]).add(new Pair1(edges[i][0], edges[i][2]));
     }
 
