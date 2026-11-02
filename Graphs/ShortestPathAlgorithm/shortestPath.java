@@ -14,7 +14,7 @@ public class shortestPath {
       this.second=second;
     }
   }
-  static List<Integer> pathShortest(int edges[][], int m, int n) {
+  static List<Integer> pathShortest(int edges[][], int m, int n, int source, int dest) {
     ArrayList<ArrayList<Pair1>> adj = new ArrayList<>();
     for(int i=0; i<=n; i++) 
       adj.add(new ArrayList<>());
@@ -31,8 +31,8 @@ public class shortestPath {
       parent[i]=i;
     }
 
-    dist[1]=0;
-    pq.add(new Pair1(0,1));
+    dist[source]=0;
+    pq.add(new Pair1(0, source));
     while(pq.size() != 0) {
       Pair1 it = pq.peek();
       int node = it.second;
@@ -49,19 +49,17 @@ public class shortestPath {
         }
       }
     }
-    List<Integer> path = new ArrayList<>();
-    if(dist[n] == 1e9) {
-      path.add(-1);
-      return path;
-    }
+    if(dist[dest] == (int)1e9)
+      return new ArrayList<>(Collections.singletonList(-1));
 
-    int node = n;
+    List<Integer> path = new ArrayList<>();
+    int node = dest;
     while(parent[node] != node) {
       path.add(node);
       node = parent[node];
     }
 
-    path.add(1);
+    path.add(source);
     Collections.reverse(path);
     return path;
   }
@@ -81,8 +79,13 @@ public class shortestPath {
       edges[i][2] = s.nextInt();
     }
 
+    System.out.println("Enter the Source Vertex: ");
+    int src=s.nextInt();
+    System.out.println("Enter the Destination Vertex: ");
+    int dest=s.nextInt();
+
     System.out.println("The Shortest Path is: ");
-    List<Integer> result=pathShortest(edges, e, v);
+    List<Integer> result=pathShortest(edges, e, v, src, dest);
     for(int res:result)
       System.out.print(res+" ");
 
