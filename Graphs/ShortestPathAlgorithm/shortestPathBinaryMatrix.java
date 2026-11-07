@@ -52,7 +52,7 @@ public class shortestPathBinaryMatrix {
     System.out.println("Enter the number of columns");
     int col=s.nextInt(), c;
 
-    int grid[][]=new int[row][col], i;
+    int grid[][]=new int[row][col];
     System.out.println("Enter the grid (1 = open, 0 = blocked)");
     for(r=0; r<row; r++) {
       for(c=0; c<col; c++)
