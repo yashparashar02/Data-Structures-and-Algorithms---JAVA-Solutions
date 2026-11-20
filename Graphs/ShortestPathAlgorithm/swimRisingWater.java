@@ -27,7 +27,7 @@ public class swimRisingWater {
       for(int dir[]:directions) {
         int newR=row+dir[0], newC=col+dir[1];
 
-        if(newR >= 0 && newR < n && newC >= 0 && newC <n && !vis[newR][newC]) {
+        if(newR >= 0 && newR < n && newC >= 0 && newC < n && !vis[newR][newC]) {
           int newTime=Math.max(time, grid[newR][newC]);
           pq.offer(new int[] {newTime, newR, newC});
         }
