@@ -48,7 +48,7 @@ public class kruskalMST {
       return true;
     }
   }
-  public static int kruskal(int n,int edges[][]) {
+  static int kruskal(int n,int edges[][]) {
     Arrays.sort(edges, (a, b) -> Integer.compare(a[2], b[2]));
 
     DSU dsu=new DSU(n);
