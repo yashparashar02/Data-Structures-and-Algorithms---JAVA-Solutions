@@ -80,11 +80,11 @@ public class kruskalMST {
       edges[i][1]=s.nextInt();
       edges[i][2]=s.nextInt();
     }
-    int result=kruskal(v, edges);
-    if(result == -1)
+
+    if(kruskal(v, edges) == -1)
       System.out.println("The Graph is Disconnected; no MST exists.");
     else
-      System.out.println("MST Total Weight is: "+result);
+      System.out.println("MST Total Weight is: "+kruskal(v, edges));
 
     s.close();
   }
