@@ -49,20 +49,23 @@ public class numOperationsNetworkConnected {
 
       else if(rank[pu] > rank[pv]) 
         parent[pv] = pu;
+
       else {
         parent[pv]=pu;
         rank[pu]++;
       }
     }
   }
-  public static int networkConnected(int n, int connections[][]) {
+  static int networkConnected(int n, int connections[][]) {
     DisjointSet ds=new DisjointSet(n);
     int extras=0;
 
     for(int conn[]:connections) {
       int u=conn[0], v=conn[1];
+
       if(ds.findUPar(u) == ds.findUPar(v))
         extras++;
+      
       else
         ds.unionBySize(u, v);
     }
