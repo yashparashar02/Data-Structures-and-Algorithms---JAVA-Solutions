@@ -82,13 +82,13 @@ public class numberIslandsII {
     int rows=s.nextInt(), cols=s.nextInt(), q=s.nextInt();
 
     int queries[][]=new int[q][2];
-    System.out.println("Enter each query as: row column (zero-based)");
+    System.out.println("Enter each Query as: row column (zero-based)");
     for(int i=0; i<q; i++) {
       queries[i][0]=s.nextInt();
       queries[i][1]=s.nextInt();
     }
     int result[]=numberOfIslandsII(rows, cols, queries, q);
-    System.out.println("Island counts after each query:");
+    System.out.println("Island Counts After Each Query:");
     for(int count : result)
       System.out.print(count + " ");
     
