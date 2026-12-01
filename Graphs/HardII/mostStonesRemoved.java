@@ -64,7 +64,7 @@ public class mostStonesRemoved {
   public static void main(String[] args) {
     Scanner s=new Scanner(System.in);
 
-    System.out.println("Enter the number of number of elements");
+    System.out.println("Enter the number of elements");
     int n=s.nextInt();
 
     int stones[][]=new int[n][2];
