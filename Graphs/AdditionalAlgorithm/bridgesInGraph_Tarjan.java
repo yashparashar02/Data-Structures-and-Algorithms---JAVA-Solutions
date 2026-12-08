@@ -9,6 +9,7 @@ public class bridgesInGraph_Tarjan {
   private static int timer=1;
 
   static List<List<Integer>> findBridges(int edges[][], int v, int e) {
+    timer=1;
     List<List<Integer>> adj=new ArrayList<>();
     for(int i=0; i<v; i++)
       adj.add(new ArrayList<>());
@@ -51,6 +52,22 @@ public class bridgesInGraph_Tarjan {
   }
   public static void main(String[] args) {
     Scanner s=new Scanner(System.in);
+
+    System.out.println("Enter the number of vertices and edges");
+    int v=s.nextInt(), e=s.nextInt();
+
+    int edges[][]=new int[e][2];
+    System.out.println("Enter each undirected edge as: from to");
+    for(int i=0; i<e; i++) {
+      edges[i][0]=s.nextInt();
+      edges[i][1]=s.nextInt();
+    }
+
+    List<List<Integer>> bridges=findBridges(edges, v, e);
+
+    System.out.println("Bridges:");
+    for(List<Integer> bridge : bridges)
+      System.out.println(bridge.get(0)+" - "+bridge.get(1));
 
     s.close();
   }
